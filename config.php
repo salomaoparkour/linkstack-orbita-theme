@@ -7,7 +7,7 @@ return [
     | Theme Config
     |--------------------------------------------------------------------------
     |
-    | orbita 1.3 — glass panel over a living constellation.
+    | orbita 1.3.1 — glass panel over a living constellation.
     | No motion sensors: nothing ever asks for permission.
     |
     */

@@ -6,7 +6,7 @@ slowly, stars twinkle, and a temporary shockwave displaces the mesh when the
 visitor clicks or taps.
 
 - Theme Name: orbita
-- Theme Version: 1.3
+- Theme Version: 1.3.1
 - Theme Date: 2026-08-29
 - Theme Author: salomaoparkour
 - Theme Author URI: https://github.com/salomaoparkour
@@ -47,6 +47,11 @@ Save the file and reload the profile page. Card and button appearance settings
 update as soon as the browser recalculates the CSS. Set `--orbita-card` to `1`
 for the complete card, `0` to hide it, or a value such as `0.5` for a ghost
 card. The buttons remain visible at every card setting.
+
+Button blur and saturation are applied independently from the card. With the
+card visible, the button blur is added over the card's already blurred glass.
+With `--orbita-card: 0`, each button applies its blur and saturation directly
+to the animated constellation behind it.
 
 The five shockwave settings are read whenever a new wave starts, so
 browser-inspector changes apply on the next tap without a reload. Background

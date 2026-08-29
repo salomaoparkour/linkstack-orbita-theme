@@ -57,7 +57,7 @@
 ––––––––––––––––––––––––––––––––––––––––––––––––––
 
 - Base styles
-- Layout / grid  (the .container IS the glass panel)
+- Layout / grid  (the .container::after layer is the glass panel)
 - Typography
 - Links
 - Background canvas layers
@@ -77,6 +77,8 @@ html {
 }
 
 body {
+  position: relative;
+  z-index: 0;
   margin: 0;
   min-height: 100vh;
   font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -101,7 +103,6 @@ body {
 
 .container {
   position: relative;
-  z-index: 1;
   box-sizing: border-box;
   width: calc(100% - 36px);
   max-width: 420px;
@@ -112,6 +113,24 @@ body {
     calc(26px * var(--orbita-card));
   text-align: center;
 
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid transparent;
+  border-radius: calc(var(--orbita-card-corner-radius) * var(--orbita-card));
+  box-shadow: none;
+}
+
+/* The card glass lives on a separate layer so descendant buttons can apply
+   their own backdrop filters. inset: -1px preserves the original outer size
+   while the transparent parent border keeps the layout dimensions unchanged. */
+.container::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  box-sizing: border-box;
+  pointer-events: none;
   background: rgb(255 255 255 / calc(var(--orbita-card-background-opacity) * var(--orbita-card)));
   -webkit-backdrop-filter:
     blur(calc(var(--orbita-card-blur) * var(--orbita-card)))
@@ -262,7 +281,9 @@ p a:hover {
   width: 100vw;
   height: 100vh;
   height: 100dvh;
-  z-index: 0;
+  /* Keep the live sky below the card layer without turning .container into
+     a stacking context. Descendant buttons can then filter these pixels. */
+  z-index: -2;
   pointer-events: none;
   display: block;
 }
