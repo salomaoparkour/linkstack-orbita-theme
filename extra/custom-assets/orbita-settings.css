@@ -1,0 +1,38 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   orbita — QUICK SETTINGS
+   This is the only file you need to edit to fine-tune the theme.
+   Save it and reload the page; you do not need to reinstall the theme.
+   Server path: themes/<theme-folder>/extra/custom-assets/orbita-settings.css
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+
+  /* ---- Glass card ---- */
+  --orbita-card-background-opacity: 0.075 !important;  /* 0 = invisible · 0.16 = milky */
+  --orbita-card-blur: 1px !important;                  /* background blur behind the card */
+  --orbita-card-saturation: 150% !important;
+  --orbita-card-border-opacity: 0.11 !important;
+  --orbita-card-corner-radius: 30px !important;
+  --orbita-card-top-offset: 18px !important;            /* distance from the top of the screen */
+  --orbita-card-sheen-travel: 34 !important;            /* percent, without a unit */
+  --orbita-card-sheen-speed: 1 !important;
+
+  /* ---- Background speed ---- */
+  --orbita-background-speed: 0.5 !important;            /* drift and rotation: 0 = stopped · 1 = base · 2 = fast */
+  --orbita-background-drift-speed: 1 !important;         /* node drift only */
+  --orbita-background-rotation-speed: 1 !important;      /* constellation rotation only */
+  --orbita-background-twinkle-speed: 1 !important;       /* star twinkle speed */
+
+  /* ---- Background density ---- */
+  --orbita-background-star-count: 420 !important;
+  --orbita-background-node-count: 105 !important;
+  --orbita-background-link-distance: 124 !important;     /* px */
+
+  /* ---- Touch interaction — shockwave ---- */
+  --orbita-tap-wave-speed: 0.5 !important;                /* px/ms — wave speed */
+  --orbita-tap-wave-glow: 0.10 !important;                /* 0 = displacement only · 0.3 = bright */
+  --orbita-tap-wave-push: 30 !important;                  /* px — node displacement */
+  --orbita-tap-wave-width: 50 !important;                 /* px — crest width */
+  --orbita-tap-wave-duration: 2600 !important;            /* ms — maximum lifetime */
+
+}

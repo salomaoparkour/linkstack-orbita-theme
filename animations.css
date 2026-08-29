@@ -1,0 +1,70 @@
+/* ************************************************************* */
+/*
+/* Entrance and hover animations.
+/* All of them are suppressed under 'prefers-reduced-motion: reduce'.
+/*
+/* ************************************************************* */
+
+
+/* Entrance animations
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.button-entrance {
+  animation-name: riseIn;
+  animation-duration: .7s;
+  animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+  animation-fill-mode: both;
+  /* Staggers the buttons one after another */
+  animation-delay: calc(0.18s + var(--delay) / 14);
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.fadein {
+  animation-name: fadein;
+  animation-duration: 1.4s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
+/* Credit / footer hover
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.credit-hover,
+.footer-hover {
+  display: inline-block;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.credit-hover:hover,
+.footer-hover:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+
+/* Reduced motion
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+@media (prefers-reduced-motion: reduce) {
+  .button-entrance,
+  .fadein {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .button,
+  .credit-hover,
+  .footer-hover,
+  .social-icon {
+    transition: none !important;
+  }
+}

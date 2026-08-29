@@ -1,0 +1,305 @@
+
+/* ═══════════════════════════════════════════════════════════════════════
+   orbita — SETTINGS PANEL
+   All theme controls are defined here. The same names can be added to
+   LinkStack Advanced Config inside an html:root { ... } block to adjust
+   the theme without reinstalling it. See readme.md for the full example.
+   The background script reads these variables when the page loads.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+
+  /* ---- Glass card ---- */
+  --orbita-card-background-opacity: 0.075;  /* 0 = invisible, 0.16 = milky */
+  --orbita-card-blur: 1px;                  /* blur behind the card */
+  --orbita-card-saturation: 150%;           /* saturation behind the card */
+  --orbita-card-border-opacity: 0.11;       /* thin border intensity */
+  --orbita-card-corner-radius: 30px;
+  --orbita-card-top-offset: 18px;           /* distance from the top of the screen */
+  --orbita-card-sheen-travel: 34;           /* glow travel in percent, without a unit */
+
+  /* ---- Background (living constellation) ---- */
+  --orbita-background-star-count: 420;      /* static stars */
+  --orbita-background-node-count: 105;      /* connected nodes */
+  --orbita-background-link-distance: 124;   /* maximum link distance in pixels */
+
+  /* Master background speed: multiplies node drift and constellation rotation.
+     0 = no drift or rotation · 0.5 = half speed · 1 = base speed · 2 = fast */
+  --orbita-background-speed: 0.5;
+
+  /* Motion adjustments multiplied by the master speed above */
+  --orbita-background-drift-speed: 1;       /* node drift */
+  --orbita-background-rotation-speed: 1;    /* constellation rotation */
+
+  /* Independent animation speeds */
+  --orbita-background-twinkle-speed: 1;     /* star twinkle speed */
+  --orbita-card-sheen-speed: 1;             /* highlight travel across the card */
+
+  /* ---- Touch interaction — shockwave ---- */
+  --orbita-tap-wave-speed: 0.5;              /* pixels per millisecond */
+  --orbita-tap-wave-glow: 0.10;              /* 0 = displacement only, 0.3 = bright */
+  --orbita-tap-wave-push: 30;                /* node displacement in pixels */
+  --orbita-tap-wave-width: 50;               /* crest width in pixels */
+  --orbita-tap-wave-duration: 2600;          /* maximum lifetime in milliseconds */
+
+}
+
+
+/* Table of contents
+––––––––––––––––––––––––––––––––––––––––––––––––––
+
+- Base styles
+- Layout / grid  (the .container IS the glass panel)
+- Typography
+- Links
+- Background canvas layers
+- Utilities
+- Credit footer
+
+*/
+
+
+/* Base styles
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+html {
+  font-size: 100%;
+  overflow-x: hidden;
+  background-color: #08080c;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: 400;
+  color: #ffffff;
+  background-color: #08080c;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
+
+
+/* Layout — the glass panel
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+/* Content is anchored near the top so a phone never needs a scroll
+   to reach the links. */
+
+.container {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: calc(100% - 36px);
+  max-width: 420px;
+  margin: var(--orbita-card-top-offset) auto 0;
+  padding: 30px 22px 26px;
+  text-align: center;
+
+  background: rgb(255 255 255 / var(--orbita-card-background-opacity));
+  -webkit-backdrop-filter: blur(var(--orbita-card-blur)) saturate(var(--orbita-card-saturation));
+  backdrop-filter: blur(var(--orbita-card-blur)) saturate(var(--orbita-card-saturation));
+  border: 1px solid rgb(255 255 255 / var(--orbita-card-border-opacity));
+  border-radius: var(--orbita-card-corner-radius);
+  box-shadow:
+    0 40px 80px -28px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Slow specular highlight. --mx / --my are written by the background
+   script in extra/custom-body-end.blade.php (no motion sensors) */
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  border-radius: var(--orbita-card-corner-radius);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 10%),
+    rgba(255, 255, 255, 0.18),
+    rgba(214, 220, 255, 0.05) 34%,
+    rgba(255, 255, 255, 0) 64%
+  );
+}
+
+.column,
+.columns {
+  position: relative;
+  width: 100%;
+  margin-left: 0;
+  box-sizing: border-box;
+}
+
+@media (min-width: 550px) {
+  .container { margin-top: calc(var(--orbita-card-top-offset) + 14px); }
+}
+
+/* LinkStack puts an inline margin-top:5% on the column — the panel
+   already provides that breathing room */
+.container .column[style] { margin-top: 0 !important; }
+
+/* LinkStack renders a SECOND .container that only holds the footer.
+   Strip the glass treatment from it so it never shows as an empty card. */
+.container:has(> .footer) {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 0;
+  margin-top: 0;
+}
+.container:has(> .footer)::before,
+.container:has(> .footer)::after { display: none; }
+/* Fallback for browsers without :has() (both containers are siblings) */
+.container:last-of-type:not(:only-of-type) {
+  background: none;
+  border: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 0;
+  margin-top: 0;
+}
+.container:last-of-type:not(:only-of-type)::before,
+.container:last-of-type:not(:only-of-type)::after { display: none; }
+
+/* Core injects '.description-parent {padding-bottom: 30px}' inline after
+   this sheet — the hairline divider already spaces this area */
+.description-parent { padding-bottom: 0 !important; }
+.description-parent p { margin-bottom: 0 !important; }
+
+
+/* Typography
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+h1 {
+  margin: 18px 0 8px;
+  font-family: "Space Grotesk", sans-serif;
+  /* Stays on one line down to small phones */
+  font-size: clamp(19px, 6.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+p {
+  margin: 0 auto;
+  width: 100% !important;
+  font-size: 15px;
+  line-height: 23px;
+  color: rgba(255, 255, 255, 0.58);
+  text-wrap: pretty;
+}
+
+/* Hairline rule between the description and the links */
+.container p:last-of-type::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin: 20px auto 16px;
+  background: linear-gradient(90deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0));
+}
+
+
+/* Links
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+a {
+  color: #ffffff;
+  text-decoration: none;
+}
+a:hover {
+  color: #ffffff;
+}
+/* Inline links inside the description get a hairline underline */
+p a {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+p a:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.7);
+}
+
+.spacing { padding: 0 10px; }
+
+
+/* Background canvas layers
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+#ls-mesh,
+#ls-glow {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+#ls-glow {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(126, 140, 220, 0.20), rgba(0, 0, 0, 0) 60%),
+    radial-gradient(90% 60% at 50% 105%, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0) 70%);
+}
+
+/* Legacy Stargazer starfield nodes, if any markup survives — hidden,
+   the canvas replaces them. */
+.parallax-background,
+.object1 { display: none !important; }
+
+
+/* Utilities
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.u-full-width { width: 100%; box-sizing: border-box; }
+.u-max-full-width { max-width: 100%; box-sizing: border-box; }
+
+hr {
+  margin: 22px 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+code {
+  padding: .2rem .5rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 90%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+
+/* Credit footer
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.credit-txt {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.credit-txt-clr {
+  color: rgba(255, 255, 255, 0.26) !important;
+}
+
+.credit-icon {
+  transform: translateX(10px) scale(0.8);
+  opacity: 0.4;
+}

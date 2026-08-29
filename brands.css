@@ -1,0 +1,120 @@
+
+/* Table of contents
+––––––––––––––––––––––––––––––––––––––––––––––––––
+
+- Avatar
+- Buttons
+- Brand icons
+- Social icons
+
+*/
+
+
+/* Avatar
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.rounded-avatar {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: transparent !important;
+  -webkit-box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 22px 40px -16px rgba(0, 0, 0, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 22px 40px -16px rgba(0, 0, 0, 0.9);
+}
+
+
+/* Buttons
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+/* Thin line, icon + label centred, fills on hover.
+   'allow_custom_buttons' is 'false' in config.php, so every link gets
+   this treatment regardless of its brand class. */
+
+:root {
+  --panel-radius: 30px;
+  --btn-line: rgba(255, 255, 255, 0.13);
+  --btn-line-hover: rgba(255, 255, 255, 0.34);
+}
+
+.button,
+a.button,
+button.button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 54px;
+  padding: 0 18px;
+  margin: 0;
+  transform: translateZ(14px);
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.022) !important;
+  background-image: none !important;
+  border: 1px solid var(--btn-line) !important;
+  border-radius: 15px;
+
+  transition: background .4s cubic-bezier(.2, .8, .2, 1),
+              border-color .4s,
+              transform .4s;
+}
+
+.button-entrance { margin-bottom: 11px; }
+.button-entrance:last-of-type { margin-bottom: 0; }
+
+.button:hover,
+.button:focus,
+.button:active {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: var(--btn-line-hover) !important;
+  transform: translateZ(14px) translateY(-2px);
+}
+
+
+/* Brand icons
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+/* Stock LinkStack SVGs, desaturated to near-white so the palette stays
+   monochrome. Drop the 'filter' line to get the original brand colours. */
+
+.icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  vertical-align: middle;
+  filter: grayscale(1) brightness(2.4);
+  opacity: 0.95;
+}
+
+
+/* Social icons
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.social-icon-div { padding: 4px 0 18px; }
+
+.social-icon {
+  font-size: 20px;
+  padding: 8px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color .3s ease, transform .3s ease;
+}
+.social-icon:hover {
+  color: #ffffff;
+  transform: translateZ(14px) translateY(-2px);
+}
