@@ -8,14 +8,22 @@
 :root {
 
   /* ---- Glass card ---- */
-  --orbita-card-background-opacity: 0.075 !important;  /* 0 = invisible · 0.16 = milky */
-  --orbita-card-blur: 1px !important;                  /* background blur behind the card */
+  --orbita-card: 1 !important;                         /* 1 = card · 0 = no card · 0.5 = ghost card */
+  --orbita-card-background-opacity: 0.055 !important;  /* 0 = invisible · 0.16 = milky */
+  --orbita-card-blur: 20px !important;                 /* background blur behind the card */
   --orbita-card-saturation: 150% !important;
   --orbita-card-border-opacity: 0.11 !important;
   --orbita-card-corner-radius: 30px !important;
   --orbita-card-top-offset: 18px !important;            /* distance from the top of the screen */
   --orbita-card-sheen-travel: 34 !important;            /* percent, without a unit */
   --orbita-card-sheen-speed: 1 !important;
+
+  /* ---- Glass buttons ---- */
+  --orbita-button-background-opacity: 0.05 !important;
+  --orbita-button-blur: 13px !important;
+  --orbita-button-saturation: 165% !important;
+  --orbita-button-border-opacity: 0.06 !important;      /* 1px inner ring */
+  --orbita-button-bevel: 1 !important;                  /* 1 = full · 0.45 = subtle · 0 = flat */
 
   /* ---- Background speed ---- */
   --orbita-background-speed: 0.5 !important;            /* drift and rotation: 0 = stopped · 1 = base · 2 = fast */

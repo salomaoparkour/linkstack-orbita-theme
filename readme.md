@@ -1,12 +1,13 @@
 # orbita — a LinkStack theme
 
-A dark glass card floating over an animated, interactive constellation.
-Nodes drift across the screen, the mesh rotates slowly, stars twinkle, and a
-temporary shockwave displaces the mesh when the visitor clicks or taps.
+A dark glass card with bevelled glass buttons floating over an animated,
+interactive constellation. Nodes drift across the screen, the mesh rotates
+slowly, stars twinkle, and a temporary shockwave displaces the mesh when the
+visitor clicks or taps.
 
 - Theme Name: orbita
-- Theme Version: 1.0
-- Theme Date: 2026-08-28
+- Theme Version: 1.3
+- Theme Date: 2026-08-29
 - Theme Author: salomaoparkour
 - Theme Author URI: https://github.com/salomaoparkour
 - Theme License: MIT
@@ -17,6 +18,8 @@ temporary shockwave displaces the mesh when the visitor clicks or taps.
 ## Features
 
 - Responsive glass card for mobile and desktop screens
+- Glass card can be switched off with a single variable (`--orbita-card`), leaving the bevelled glass buttons floating over the background
+- Bevelled glass buttons with adjustable blur, saturation, border, and edge intensity
 - Animated canvas constellation with drifting nodes and twinkling stars
 - Click and touch shockwave interaction that starts on contact without blocking scrolling
 - Reduced-motion support
@@ -40,25 +43,37 @@ Edit this file inside the installed theme:
 themes/<theme-folder>/extra/custom-assets/orbita-settings.css
 ```
 
-Save the file and reload the profile page. Card appearance settings update as
-soon as the browser recalculates the CSS. The five shockwave settings are read
-whenever a new wave starts, so browser-inspector changes apply on the next tap
-without a reload. Background density, background motion, and sheen settings
-are still read when the page starts and require a reload.
+Save the file and reload the profile page. Card and button appearance settings
+update as soon as the browser recalculates the CSS. Set `--orbita-card` to `1`
+for the complete card, `0` to hide it, or a value such as `0.5` for a ghost
+card. The buttons remain visible at every card setting.
+
+The five shockwave settings are read whenever a new wave starts, so
+browser-inspector changes apply on the next tap without a reload. Background
+density, background motion, and sheen settings are still read when the page
+starts and require a reload.
 
 The complete set of settings and their default values is:
 
 ```css
 :root {
   /* Glass card */
-  --orbita-card-background-opacity: 0.075 !important;
-  --orbita-card-blur: 1px !important;
+  --orbita-card: 1 !important;
+  --orbita-card-background-opacity: 0.055 !important;
+  --orbita-card-blur: 20px !important;
   --orbita-card-saturation: 150% !important;
   --orbita-card-border-opacity: 0.11 !important;
   --orbita-card-corner-radius: 30px !important;
   --orbita-card-top-offset: 18px !important;
   --orbita-card-sheen-travel: 34 !important;
   --orbita-card-sheen-speed: 1 !important;
+
+  /* Glass buttons */
+  --orbita-button-background-opacity: 0.05 !important;
+  --orbita-button-blur: 13px !important;
+  --orbita-button-saturation: 165% !important;
+  --orbita-button-border-opacity: 0.06 !important;
+  --orbita-button-bevel: 1 !important;
 
   /* Animated background */
   --orbita-background-star-count: 420 !important;
@@ -78,6 +93,19 @@ The complete set of settings and their default values is:
 }
 ```
 
+The main glass controls are:
+
+| Setting | Meaning | Suggested range |
+|---|---|---|
+| `--orbita-card` | Complete card at `1`, hidden card at `0`, or a proportional value in between | `0`–`1` |
+| `--orbita-card-background-opacity` | Maximum card background opacity | `0`–`0.16` |
+| `--orbita-card-blur` | Maximum blur behind the card | `0px`–`30px` |
+| `--orbita-button-background-opacity` | Button surface opacity | `0`–`0.16` |
+| `--orbita-button-blur` | Blur behind each button | `0px`–`24px` |
+| `--orbita-button-saturation` | Saturation behind each button | `100%`–`200%` |
+| `--orbita-button-border-opacity` | Inner ring opacity | `0`–`0.2` |
+| `--orbita-button-bevel` | Bevel intensity: `1` is full, `0.45` is subtle, and `0` is flat | `0`–`1` |
+
 The shockwave controls work together:
 
 | Setting | Meaning | Suggested range |
@@ -96,10 +124,12 @@ The suggested ranges above keep the effect subtle. The script also applies
 technical safety limits: speed `0.01`–`3`, glow `0`–`1`, push `0`–`60`, width
 `1`–`200`, and duration `100`–`10000`.
 
+`--orbita-card`, `--orbita-button-background-opacity`,
+`--orbita-button-border-opacity`, `--orbita-button-bevel`,
 `--orbita-card-sheen-travel`, the count settings, link distance, animation
 speeds, and all five shockwave settings are unitless numbers. Do not add `%`,
 `px`, or `ms` to their values. Only use units where the example already shows
-one, such as `--orbita-card-blur: 1px`.
+one, such as `--orbita-card-blur: 20px`.
 
 ## LinkStack Advanced Config
 
@@ -111,8 +141,9 @@ Advanced Config**. Add a `<style>` element inside the existing multiline
 $analytics = <<<EOD
 <style>
 html:root {
-  --orbita-card-background-opacity: 0.1 !important;
+  --orbita-card: 0.5 !important;
   --orbita-card-blur: 8px !important;
+  --orbita-button-bevel: 0.45 !important;
 }
 </style>
 EOD;

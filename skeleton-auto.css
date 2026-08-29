@@ -10,13 +10,21 @@
 :root {
 
   /* ---- Glass card ---- */
-  --orbita-card-background-opacity: 0.075;  /* 0 = invisible, 0.16 = milky */
-  --orbita-card-blur: 1px;                  /* blur behind the card */
+  --orbita-card: 1;                         /* 1 = card, 0 = no card, 0.5 = ghost card */
+  --orbita-card-background-opacity: 0.055;  /* 0 = invisible, 0.16 = milky */
+  --orbita-card-blur: 20px;                 /* blur behind the card */
   --orbita-card-saturation: 150%;           /* saturation behind the card */
   --orbita-card-border-opacity: 0.11;       /* thin border intensity */
   --orbita-card-corner-radius: 30px;
   --orbita-card-top-offset: 18px;           /* distance from the top of the screen */
   --orbita-card-sheen-travel: 34;           /* glow travel in percent, without a unit */
+
+  /* ---- Glass buttons ---- */
+  --orbita-button-background-opacity: 0.05;
+  --orbita-button-blur: 13px;
+  --orbita-button-saturation: 165%;
+  --orbita-button-border-opacity: 0.06;
+  --orbita-button-bevel: 1;                 /* 1 = full, 0.45 = subtle, 0 = flat */
 
   /* ---- Background (living constellation) ---- */
   --orbita-background-star-count: 420;      /* static stars */
@@ -98,17 +106,24 @@ body {
   width: calc(100% - 36px);
   max-width: 420px;
   margin: var(--orbita-card-top-offset) auto 0;
-  padding: 30px 22px 26px;
+  padding:
+    calc(8px + (22px * var(--orbita-card)))
+    calc(6px + (16px * var(--orbita-card)))
+    calc(26px * var(--orbita-card));
   text-align: center;
 
-  background: rgb(255 255 255 / var(--orbita-card-background-opacity));
-  -webkit-backdrop-filter: blur(var(--orbita-card-blur)) saturate(var(--orbita-card-saturation));
-  backdrop-filter: blur(var(--orbita-card-blur)) saturate(var(--orbita-card-saturation));
-  border: 1px solid rgb(255 255 255 / var(--orbita-card-border-opacity));
-  border-radius: var(--orbita-card-corner-radius);
+  background: rgb(255 255 255 / calc(var(--orbita-card-background-opacity) * var(--orbita-card)));
+  -webkit-backdrop-filter:
+    blur(calc(var(--orbita-card-blur) * var(--orbita-card)))
+    saturate(calc(100% + ((var(--orbita-card-saturation) - 100%) * var(--orbita-card))));
+  backdrop-filter:
+    blur(calc(var(--orbita-card-blur) * var(--orbita-card)))
+    saturate(calc(100% + ((var(--orbita-card-saturation) - 100%) * var(--orbita-card))));
+  border: 1px solid rgb(255 255 255 / calc(var(--orbita-card-border-opacity) * var(--orbita-card)));
+  border-radius: calc(var(--orbita-card-corner-radius) * var(--orbita-card));
   box-shadow:
-    0 40px 80px -28px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 40px 80px -28px rgb(0 0 0 / calc(0.7 * var(--orbita-card))),
+    inset 0 1px 0 rgb(255 255 255 / calc(0.16 * var(--orbita-card)));
 }
 
 /* Slow specular highlight. --mx / --my are written by the background
@@ -117,7 +132,8 @@ body {
   content: "";
   position: absolute;
   top: 0; right: 0; bottom: 0; left: 0;
-  border-radius: var(--orbita-card-corner-radius);
+  border-radius: calc(var(--orbita-card-corner-radius) * var(--orbita-card));
+  opacity: var(--orbita-card);
   pointer-events: none;
   mix-blend-mode: screen;
   background: radial-gradient(
@@ -189,6 +205,7 @@ h1 {
   letter-spacing: -0.03em;
   white-space: nowrap;
   color: #ffffff;
+  text-shadow: 0 2px 16px rgb(4 6 14 / calc(0.62 - (0.5 * var(--orbita-card))));
 }
 
 p {
@@ -196,7 +213,8 @@ p {
   width: 100% !important;
   font-size: 15px;
   line-height: 23px;
-  color: rgba(255, 255, 255, 0.58);
+  color: rgb(255 255 255 / calc(0.68 - (0.1 * var(--orbita-card))));
+  text-shadow: 0 2px 14px rgb(4 6 14 / calc(0.5 - (0.4 * var(--orbita-card))));
   text-wrap: pretty;
 }
 
@@ -208,7 +226,7 @@ p {
   margin: 20px auto 16px;
   background: linear-gradient(90deg,
     rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0.14),
+    rgb(255 255 255 / calc(0.14 * var(--orbita-card))),
     rgba(255, 255, 255, 0));
 }
 
