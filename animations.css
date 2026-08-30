@@ -13,7 +13,9 @@
   animation-name: riseIn;
   animation-duration: .7s;
   animation-timing-function: cubic-bezier(.16, 1, .3, 1);
-  animation-fill-mode: both;
+  /* Hold the hidden start during the delay, then release transform/opacity
+     after the animation so this wrapper does not block button backdrop blur. */
+  animation-fill-mode: backwards;
   /* Staggers the buttons one after another */
   animation-delay: calc(0.18s + var(--delay) / 14);
 }
